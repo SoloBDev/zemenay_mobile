@@ -1,7 +1,24 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_native_splash/flutter_native_splash.dart';
 
-void main() {
+void main() async {
+
+  WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
+  // Keep the splash screen on until your app is read ( eg. loading theme / data)
+  FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
+
+  await initializedLogic();
+
+  FlutterNativeSplash.remove();
+
+
   runApp(const MyApp());
+}
+
+Future<void> initializedLogic() async {
+  // Simulate some startup work.
+  print("Starting initialization...");
+  await Future.delayed(const Duration(milliseconds: 800));
 }
 
 class MyApp extends StatelessWidget {
